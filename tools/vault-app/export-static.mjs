@@ -20,7 +20,9 @@ const SECRET_RE = /(api[_-]?key|secret|passw(or)?d|heslo|token|sk-[A-Za-z0-9]{16
 
 const ignore = new Set([...DEFAULT_IGNORE, ...EXCLUDE]);
 const include = (rel) => /\.md$/i.test(rel) || ASSET_EXT.test(rel);
-const skipNote = (n) => ['false', 'no'].includes(String(n.fm.share).toLowerCase());
+// --private: osobní kopie jen pro majitele (zahrnuje i share:false), jiné heslo a middleware s přihlašovacím formulářem
+const PRIVATE = process.argv.includes('--private');
+const skipNote = (n) => !PRIVATE && ['false', 'no'].includes(String(n.fm.share).toLowerCase());
 
 // Refuse to wipe a directory we did not create.
 async function cleanOut() {
@@ -61,7 +63,18 @@ if (process.argv.includes('--builds')) {
 }
 
 // UI + vendor libs
-for (const f of ['index.html', 'style.css', 'app.js', 'search-core.js', 'presets.html', 'presets.js', 'dal.html', 'dal.js', 'topbar.js', 'advisor.js', 'dashboard.html', 'dashboard.js', 'skin-samurai.css', 'trenazer.html', 'trenazer.js', 'trainer-core.js', 'trainer-dsp.js', 'trainer-worklet.js']) await copy(path.join(HERE, 'public', f), path.join(OUT, f));
+// PWA: do každé HTML stránky se vloží manifest, iOS meta a registrace service workeru
+const PWA_HEAD = '<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vault"><meta name="apple-mobile-web-app-status-bar-style" content="black">';
+const PWA_TAIL = '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>';
+const BUILD_ID = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+for (const f of ['index.html', 'style.css', 'app.js', 'search-core.js', 'presets.html', 'presets.js', 'dal.html', 'dal.js', 'topbar.js', 'advisor.js', 'dashboard.html', 'dashboard.js', 'skin-samurai.css', 'trenazer.html', 'trenazer.js', 'trainer-core.js', 'trainer-dsp.js', 'trainer-worklet.js']) {
+  if (f.endsWith('.html')) {
+    const html = (await fs.readFile(path.join(HERE, 'public', f), 'utf8')).replace('</head>', PWA_HEAD + '</head>').replace('</body>', PWA_TAIL + '</body>');
+    await fs.writeFile(path.join(OUT, f), html);
+  } else await copy(path.join(HERE, 'public', f), path.join(OUT, f));
+}
+for (const f of ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']) await copy(path.join(HERE, 'public', f), path.join(OUT, f));
+await fs.writeFile(path.join(OUT, 'sw.js'), (await fs.readFile(path.join(HERE, 'public', 'sw.js'), 'utf8')).replace('__BUILD__', BUILD_ID));
 for (const f of await fs.readdir(path.join(HERE, 'public', 'fonts'))) await copy(path.join(HERE, 'public', 'fonts', f), path.join(OUT, 'fonts', f));
 await copy(path.join(HERE, 'node_modules/markdown-it/dist/markdown-it.min.js'), path.join(OUT, 'vendor/markdown-it.min.js'));
 await copy(path.join(HERE, 'node_modules/d3/dist/d3.min.js'), path.join(OUT, 'vendor/d3.min.js'));
@@ -71,7 +84,7 @@ const assets = idx.rels.filter((r) => ASSET_EXT.test(r));
 for (const r of assets) await copy(path.join(VAULT, r), path.join(OUT, 'files', r));
 
 // password gate + project config
-await copy(path.join(HERE, 'deploy', 'middleware.js'), path.join(OUT, 'middleware.js'));
+await copy(path.join(HERE, 'deploy', PRIVATE ? 'middleware-private.js' : 'middleware.js'), path.join(OUT, 'middleware.js'));
 await copy(path.join(HERE, 'deploy', 'package.json'), path.join(OUT, 'package.json'));
 await copy(path.join(HERE, 'deploy', 'vercel.json'), path.join(OUT, 'vercel.json'));
 await copy(path.join(HERE, 'deploy', '.vercelignore'), path.join(OUT, '.vercelignore'));
