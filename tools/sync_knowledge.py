@@ -3,12 +3,12 @@
 
 Vault (Obsidian) je zdroj pravdy pro lidsky kanon (10 Principy, 20 Basa, 50 Producenti,
 30 Aranz); soubory v knowledge/ se z nej generuji a rucne se needituji.
-Cesta k vaultu: env NPOS_VAULT, vychozi D:/ObsidianVault/Hudební produkce (viz DEFAULT_VAULT).
+Cesta k vaultu: env NPOS_VAULT, vychozi D:/NPOS/vault/Hudební produkce (viz DEFAULT_VAULT).
 Registr zdroju knowledge/sources.jsonl se edituje rucne. Po generovani: python tools/check_repo.py
 """
 import re, os, json
 from pathlib import Path
-DEFAULT_VAULT = r"D:\ObsidianVault\Hudební produkce"
+DEFAULT_VAULT = r"D:\NPOS\vault\Hudební produkce"
 V = os.environ.get("NPOS_VAULT", DEFAULT_VAULT)
 K = str(Path(__file__).resolve().parent.parent / "knowledge")
 DATE = "2026-10-15"

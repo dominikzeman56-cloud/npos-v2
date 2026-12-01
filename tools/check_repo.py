@@ -8,7 +8,7 @@ Kontroluje:
   * že data/tracks/<id> má meta.json a že source_id/track odkazy existují
   * že data/presets/*.json sedí na preset-analysis.schema.json a mají source_id ze sources.jsonl
   * (volitelně) že vault_note ze sources.jsonl existuje, je-li vault dostupný
-    (cesta z env NPOS_VAULT, výchozí D:\\ObsidianVault\\Hudební produkce)
+    (cesta z env NPOS_VAULT, výchozí D:\\NPOS\\vault\\Hudební produkce)
 
 Návratový kód 0 = bez chyb. Upozornění (warning) kód neovlivňují.
 """
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_VAULT = r"D:\ObsidianVault\Hudební produkce"
+DEFAULT_VAULT = r"D:\NPOS\vault\Hudební produkce"
 
 STATUS = {"canon", "candidate", "conditional", "deprecated"}
 CONFIDENCE = {"measured", "estimated", "hypothesis"}

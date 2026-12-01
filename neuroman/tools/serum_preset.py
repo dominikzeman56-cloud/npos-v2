@@ -201,7 +201,7 @@ def build_skullstep_lead(*, output_path: str | Path | None = None) -> bytes:
     """
     Build the Skullstep Rave Lead preset from the build sheet.
 
-    Sheet: D:\\ObsidianVault\\Hudební produkce\\Build Sheets\\Skullstep_Rave_Lead.md
+    Sheet: D:\\NPOS\\vault\\Hudební produkce\\Build Sheets\\Skullstep_Rave_Lead.md
     """
     # --- Oscillators ---
     osc_params = {

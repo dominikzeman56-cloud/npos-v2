@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Obsidian-like read-only viewer for the local vault (D:\\ObsidianVault)",
+  "description": "Obsidian-like read-only viewer for the local vault (D:\\NPOS\\vault)",
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",

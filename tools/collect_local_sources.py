@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-VAULT = Path(r"D:\ObsidianVault\Hudební produkce")
+VAULT = Path(r"D:\NPOS\vault\Hudební produkce")
 OUT = REPO / "_sources"
 MANIFEST = REPO / "data" / "local-sources.json"
 LEARNING = Path(r"D:\Ableton\10_Projects\04_Learning")

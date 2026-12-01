@@ -12,7 +12,7 @@ import { loadEnvFile, genConfig, guard, validate, status as genStatus, generate 
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 loadEnvFile(path.join(HERE, '.env.local'));          // volitelné, mimo git: NPOS_SERUM_PRESETS, NPOS_SERUM_OUT, VAULT_PATH
-const VAULT = path.resolve(process.env.VAULT_PATH || 'D:\\ObsidianVault');
+const VAULT = path.resolve(process.env.VAULT_PATH || 'D:\\NPOS\\vault');
 const PORT = Number(process.env.PORT) || 4747;
 const IGNORE = new Set((process.env.VAULT_IGNORE || DEFAULT_IGNORE.join(',')).split(','));
 

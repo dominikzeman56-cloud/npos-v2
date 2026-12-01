@@ -5,7 +5,7 @@
   {
    "id": "workshop-videos",
    "label": "Videa workshopů a kurzů",
-   "path": "D:\\ObsidianVault\\Hudební produkce\\workshop videos",
+   "path": "D:\\NPOS\\vault\\Hudební produkce\\workshop videos",
    "exists": true,
    "files": 13,
    "size_mb": 3218.5,
@@ -69,7 +69,7 @@
   {
    "id": "transcripts",
    "label": "Přepisy videí (txt/srt/json)",
-   "path": "D:\\ObsidianVault\\Hudební produkce\\workshop videos\\transcripts",
+   "path": "D:\\NPOS\\vault\\Hudební produkce\\workshop videos\\transcripts",
    "exists": true,
    "files": 136,
    "size_mb": 3.3,
@@ -80,7 +80,7 @@
   {
    "id": "manuals",
    "label": "Manuály (Serum 2, Live 12)",
-   "path": "D:\\ObsidianVault\\Hudební produkce",
+   "path": "D:\\NPOS\\vault\\Hudební produkce",
    "exists": true,
    "files": 2,
    "size_mb": 113.0,
@@ -124,7 +124,7 @@
   {
    "id": "vault",
    "label": "Vault Hudební produkce (kánon)",
-   "path": "D:\\ObsidianVault\\Hudební produkce",
+   "path": "D:\\NPOS\\vault\\Hudební produkce",
    "exists": true,
    "files": null,
    "size_mb": null,

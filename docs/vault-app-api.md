@@ -12,7 +12,7 @@
 | `npm run deploy` | export, nasazení na Vercel **z kopie mimo git repo** a kontrola, že web bez hesla vrací 401 (`-- --builds` přidá stavby presetů) |
 | `node export-static.mjs --builds` | totéž + `data/builds/<id>.json` (stavby presetů z placených packů, jen se souhlasem majitele) |
 
-Proměnné prostředí: `VAULT_PATH` (cesta ke vaultu, výchozí `D:\ObsidianVault`), `PORT` (výchozí 4747), `VAULT_IGNORE` (složky vynechané z indexu, oddělené čárkou; výchozí viz `lib/vault-index.mjs`). Heslo sdíleného webu je `VAULT_PASSWORD` na Vercelu (bez něj web odmítá vše, fail-closed).
+Proměnné prostředí: `VAULT_PATH` (cesta ke vaultu, výchozí `D:\NPOS\vault`), `PORT` (výchozí 4747), `VAULT_IGNORE` (složky vynechané z indexu, oddělené čárkou; výchozí viz `lib/vault-index.mjs`). Heslo sdíleného webu je `VAULT_PASSWORD` na Vercelu (bez něj web odmítá vše, fail-closed).
 
 ## Endpointy živého serveru
 

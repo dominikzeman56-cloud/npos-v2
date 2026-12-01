@@ -1,5 +1,5 @@
 // Exports an allowlisted slice of the vault into a self-contained static site (default: ./site) for Vercel.
-// Usage: node export-static.mjs [--vault "D:\ObsidianVault\Hudební produkce"] [--out site] [--exclude "workshop videos,ai-memory-vault"]
+// Usage: node export-static.mjs [--vault "D:\NPOS\vault\Hudební produkce"] [--out site] [--exclude "workshop videos,ai-memory-vault"]
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ import { loadPool, similarAll } from './lib/presets-similar.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : def; };
 
-const VAULT = path.resolve(arg('vault', 'D:\\ObsidianVault\\Hudební produkce'));
+const VAULT = path.resolve(arg('vault', 'D:\\NPOS\\vault\\Hudební produkce'));
 const OUT = path.resolve(HERE, arg('out', 'site'));
 const EXCLUDE = arg('exclude', 'workshop videos,ai-memory-vault').split(',').map((s) => s.trim()).filter(Boolean);
 const MARKER = '.vault-export';
